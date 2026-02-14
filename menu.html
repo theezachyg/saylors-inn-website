@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu — Saylors Inn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Libre+Franklin:wght@300;400;500;600&family=Noto+Serif+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-cream: #F4F1EB;
+      --color-parchment: #E8E2D6;
+      --color-warm-white: #FDFBF6;
+      --color-primary: #2C5E4A;
+      --color-primary-deep: #1A3D2F;
+      --color-primary-light: #3D7A62;
+      --color-accent: #C8B88A;
+      --color-accent-light: #D9CDA4;
+      --color-blue: #6B8A9E;
+      --color-blue-muted: #8BA4B4;
+      --color-maroon: #8B4049;
+      --color-ink: #2A2A24;
+      --color-ink-light: #5C5A4E;
+      --color-stone: #8A8678;
+      --color-divider: rgba(200, 184, 138, 0.35);
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Libre Franklin', sans-serif;
+      --font-accent: 'Noto Serif Display', serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-cream);
+      color: var(--color-ink);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ============ NAV ============ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.25rem 3rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5rem;
+      transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+      background: rgba(244, 241, 235, 0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 20px rgba(42, 33, 24, 0.08);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-ink);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--color-blue);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 28px;
+      height: 20px;
+      position: relative;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--color-ink);
+      position: absolute;
+      left: 0;
+      transition: all 0.3s ease;
+    }
+
+    .nav-toggle span:nth-child(1) { top: 0; }
+    .nav-toggle span:nth-child(2) { top: 9px; }
+    .nav-toggle span:nth-child(3) { top: 18px; }
+
+    /* ============ PAGE HEADER ============ */
+    .page-header {
+      padding: 9rem 2rem 3rem;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 30% 30%, rgba(44, 94, 74, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 70%, rgba(107, 138, 158, 0.1) 0%, transparent 50%),
+        var(--color-cream);
+    }
+
+    .page-header-label {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .page-header-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 600;
+      color: var(--color-primary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header-subtitle {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--color-blue);
+      margin-bottom: 1.5rem;
+    }
+
+    .page-header-divider {
+      width: 60px;
+      height: 1px;
+      background: var(--color-blue);
+      margin: 0 auto 2rem;
+    }
+
+    .page-header-note {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--color-ink-light);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* ============ MENU TABS ============ */
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      background: var(--color-warm-white);
+      border-bottom: 1px solid var(--color-divider);
+      position: sticky;
+      top: 60px;
+      z-index: 100;
+    }
+
+    .menu-tab {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-stone);
+      padding: 1.25rem 2.5rem;
+      cursor: pointer;
+      border: none;
+      background: none;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .menu-tab::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--color-primary);
+      transition: width 0.3s ease;
+    }
+
+    .menu-tab:hover {
+      color: var(--color-ink);
+    }
+
+    .menu-tab.active {
+      color: var(--color-primary);
+    }
+
+    .menu-tab.active::after {
+      width: 100%;
+    }
+
+    /* ============ FOOD MENU ============ */
+    .menu-section {
+      padding: 4rem 2rem;
+    }
+
+    .menu-section:nth-child(odd) {
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(107, 138, 158, 0.05) 0%, transparent 50%),
+        var(--color-cream);
+    }
+
+    .menu-section:nth-child(even) {
+      background: var(--color-warm-white);
+    }
+
+    .menu-content {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .menu-cat-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .menu-cat-label {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-cat-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 500;
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-cat-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--color-blue);
+      margin: 1rem auto 0;
+    }
+
+    /* Individual menu items */
+    .menu-item {
+      margin-bottom: 1.8rem;
+      padding-bottom: 1.8rem;
+      border-bottom: 1px solid rgba(200, 184, 138, 0.15);
+    }
+
+    .menu-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .menu-item-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0;
+      margin-bottom: 0.35rem;
+    }
+
+    .menu-item-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+
+    .menu-item-dots {
+      flex: 1;
+      border-bottom: 1px dotted var(--color-blue-muted);
+      margin: 0 0.75rem;
+      position: relative;
+      top: -4px;
+      opacity: 0.4;
+    }
+
+    .menu-item-price {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      white-space: nowrap;
+    }
+
+    .menu-item-desc {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--color-stone);
+      line-height: 1.6;
+    }
+
+    /* ============ WINE BAND ============ */
+    .wine-band {
+      background: var(--color-primary-deep);
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='12' y='12' width='16' height='16' rx='3' ry='3' transform='rotate(45 20 20)' fill='none' stroke='%23C8B88A' stroke-width='0.6' opacity='0.12'/%3E%3C/svg%3E");
+      background-size: 36px 36px;
+    }
+
+    .wine-band::before {
+      content: '✦   ✦   ✦';
+      position: absolute;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.5rem;
+      color: var(--color-blue-muted);
+      letter-spacing: 0.5em;
+      opacity: 0.5;
+    }
+
+    .wine-band::after {
+      content: '✦   ✦   ✦';
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.5rem;
+      color: var(--color-blue-muted);
+      letter-spacing: 0.5em;
+      opacity: 0.5;
+    }
+
+    .wine-band-label {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-blue-muted);
+      opacity: 0.7;
+      margin-bottom: 0.8rem;
+    }
+
+    .wine-band-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--color-parchment);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .wine-band-title em {
+      font-weight: 500;
+      color: var(--color-accent);
+    }
+
+    /* ============ WINE SECTION ============ */
+    .wine-section {
+      padding: 4rem 2rem;
+      background: var(--color-warm-white);
+    }
+
+    .wine-grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .wine-card {
+      padding: 2rem;
+      background: var(--color-cream);
+      border: 1px solid rgba(200, 184, 138, 0.2);
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .wine-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(42, 33, 24, 0.08);
+    }
+
+    .wine-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--color-maroon), var(--color-blue), transparent);
+    }
+
+    .wine-card-type {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-blue);
+      margin-bottom: 0.5rem;
+    }
+
+    .wine-card-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .wine-card-varietal {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--color-maroon);
+      margin-bottom: 0.75rem;
+    }
+
+    .wine-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .wine-card-price {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .wine-card-price del {
+      color: var(--color-stone);
+      font-weight: 400;
+      margin-right: 0.3rem;
+    }
+
+    .wine-card-abv {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      color: var(--color-stone);
+      letter-spacing: 0.05em;
+    }
+
+    .wine-card-badge {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-maroon);
+      background: rgba(139, 64, 73, 0.1);
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+    }
+
+    .wine-card-desc {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: var(--color-ink-light);
+      line-height: 1.7;
+    }
+
+    .wine-category-label {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .wine-category-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--color-primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .wine-category-sub {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--color-blue);
+    }
+
+    .wine-category-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--color-maroon);
+      margin: 1rem auto 0;
+      opacity: 0.5;
+    }
+
+    .wine-section + .wine-section {
+      padding-top: 0;
+    }
+
+    /* ============ SEASONAL NOTE ============ */
+    .menu-footer-note {
+      padding: 2.5rem 2rem 4rem;
+      text-align: center;
+      background: var(--color-cream);
+    }
+
+    .menu-footer-note p {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--color-blue);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      background: var(--color-primary-deep);
+      padding: 4rem 2rem 2rem;
+      text-align: center;
+      position: relative;
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='12' y='12' width='16' height='16' rx='3' ry='3' transform='rotate(45 20 20)' fill='none' stroke='%23C8B88A' stroke-width='0.6' opacity='0.12'/%3E%3C/svg%3E");
+      background-size: 36px 36px;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--color-primary), var(--color-blue-muted), transparent);
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--color-parchment);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-formerly {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--color-blue-muted);
+      opacity: 0.7;
+      margin-bottom: 2rem;
+    }
+
+    .footer-info {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: rgba(237, 230, 216, 0.5);
+      line-height: 2;
+      margin-bottom: 2rem;
+    }
+
+    .footer-info a {
+      color: rgba(237, 230, 216, 0.7);
+      text-decoration: none;
+    }
+
+    .footer-info a:hover {
+      color: var(--color-blue-muted);
+    }
+
+    .footer-ornament {
+      font-size: 0.6rem;
+      color: var(--color-blue-muted);
+      letter-spacing: 1em;
+      opacity: 0.35;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-copy {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      color: rgba(237, 230, 216, 0.3);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-credit {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      color: rgba(237, 230, 216, 0.2);
+      letter-spacing: 0.05em;
+      margin-top: 0.5rem;
+    }
+
+    .footer-credit a {
+      color: rgba(237, 230, 216, 0.3);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-credit a:hover {
+      color: var(--color-blue-muted);
+    }
+
+    /* ============ ANIMATIONS ============ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.5rem;
+        justify-content: space-between;
+      }
+
+      .nav-links { display: none; }
+
+      .nav-toggle { display: block; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: rgba(244, 241, 235, 0.98);
+        padding: 1.5rem 2rem;
+        gap: 1.2rem;
+        box-shadow: 0 10px 30px rgba(42, 33, 24, 0.1);
+      }
+
+      .menu-tabs {
+        top: 52px;
+        gap: 0;
+      }
+
+      .menu-tab {
+        padding: 1rem 1.2rem;
+        font-size: 0.65rem;
+      }
+
+      .wine-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-item-name {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="saylors-inn.html">Home</a></li>
+      <li><a href="saylors-inn.html#about">Our Story</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="saylors-inn.html#wine">Wine</a></li>
+      <li><a href="saylors-inn.html#order">Order</a></li>
+      <li><a href="saylors-inn.html#visit">Visit Us</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <p class="page-header-label">Saylors Inn</p>
+    <h1 class="page-header-title" style="opacity:0; animation: fadeUp 1s ease 0.2s forwards;">Menu</h1>
+    <p class="page-header-subtitle" style="opacity:0; animation: fadeUp 1s ease 0.4s forwards;">Seasonal fare &amp; Homecoming wines</p>
+    <div class="page-header-divider" style="opacity:0; animation: fadeUp 1s ease 0.5s forwards;"></div>
+    <p class="page-header-note" style="opacity:0; animation: fadeUp 1s ease 0.6s forwards;">
+      Our kitchen celebrates the seasons with carefully curated dishes, and our cellar features the locally crafted wines of Homecoming Winery — right here on the property.
+    </p>
+  </header>
+
+  <!-- MENU TABS -->
+  <div class="menu-tabs">
+    <button class="menu-tab active" data-target="food">Dinner</button>
+    <button class="menu-tab" data-target="wine">Wine List</button>
+  </div>
+
+  <!-- ============ FOOD MENU ============ -->
+  <div id="food" class="menu-panel">
+
+    <!-- APPETIZERS -->
+    <section class="menu-section">
+      <div class="menu-content reveal">
+        <div class="menu-cat-header">
+          <p class="menu-cat-label">To Start</p>
+          <h2 class="menu-cat-title">Appetizers</h2>
+          <div class="menu-cat-divider"></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Shrimp Cocktail</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$13.50</span>
+          </div>
+          <p class="menu-item-desc">Jumbo shrimp, classic cocktail sauce</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Crab Cakes</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$15</span>
+          </div>
+          <p class="menu-item-desc">Caper aioli</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Stuffed Mushrooms</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$13</span>
+          </div>
+          <p class="menu-item-desc">Savory crab stuffing</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Bacon Wrapped Scallops</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$14.25</span>
+          </div>
+          <p class="menu-item-desc">Crispy bacon-wrapped scallops (3–4)</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Homestyle Pierogis</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$10</span>
+          </div>
+          <p class="menu-item-desc">Potato &amp; cheese, applesauce, sour cream</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOUPS & SALADS -->
+    <section class="menu-section">
+      <div class="menu-content reveal">
+        <div class="menu-cat-header">
+          <p class="menu-cat-label">Fresh &amp; Warm</p>
+          <h2 class="menu-cat-title">Soups &amp; Salads</h2>
+          <div class="menu-cat-divider"></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Classic Caesar Salad</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$8.50</span>
+          </div>
+          <p class="menu-item-desc">Crisp romaine, parmesan, house croutons, creamy Caesar dressing</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Winemaker's Salad</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$9.75</span>
+          </div>
+          <p class="menu-item-desc">Arcadian greens, heirloom tomatoes, cucumber, wine-infused Granny Smith apples, bleu cheese crumbles, white wine vinaigrette</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">French Onion Soup</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$8</span>
+          </div>
+          <p class="menu-item-desc">Classic preparation with gruyère crouton</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Loaded Baked Potato Soup</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$7.50</span>
+          </div>
+          <p class="menu-item-desc">Creamy and hearty with all the fixings</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTRÉES -->
+    <section class="menu-section">
+      <div class="menu-content reveal">
+        <div class="menu-cat-header">
+          <p class="menu-cat-label">The Main Course</p>
+          <h2 class="menu-cat-title">Entrées</h2>
+          <div class="menu-cat-divider"></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Steak Au Poivre</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$31</span>
+          </div>
+          <p class="menu-item-desc">Peppercorn-crusted steak, Pennsylvania brandy, mashed potatoes, asparagus</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Lobster Mac n' Cheese</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$29</span>
+          </div>
+          <p class="menu-item-desc">Tender lobster, cavatappi pasta, three-cheese sauce, herb breadcrumb topping</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Herb &amp; Garlic Salmon</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$27</span>
+          </div>
+          <p class="menu-item-desc">Creamy dill sauce, parmesan risotto, grilled asparagus</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Homecoming Chicken</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$24</span>
+          </div>
+          <p class="menu-item-desc">Pan-seared chicken breast, savory onion gravy, mashed potatoes, seasonal vegetables</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Fireside Pot Roast</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$21.75</span>
+          </div>
+          <p class="menu-item-desc">Red wine braised beef, buttered mashed potatoes, seasonal veggies</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Crab Cakes</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$28.50</span>
+          </div>
+          <p class="menu-item-desc">Two large cakes, caper aioli, risotto, asparagus</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESSERTS -->
+    <section class="menu-section">
+      <div class="menu-content reveal">
+        <div class="menu-cat-header">
+          <p class="menu-cat-label">A Sweet Ending</p>
+          <h2 class="menu-cat-title">Desserts</h2>
+          <div class="menu-cat-divider"></div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Ye Olde Bread Pudding</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$10</span>
+          </div>
+          <p class="menu-item-desc">Warm bread pudding, vanilla sauce, whipped cream</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Lover's Chocolate Brownie</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$10</span>
+          </div>
+          <p class="menu-item-desc">Rich chocolate brownie, chocolate ganache, vanilla ice cream</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <span class="menu-item-name">Champagne Raspberry Kiss Cake</span>
+            <span class="menu-item-dots"></span>
+            <span class="menu-item-price">$10</span>
+          </div>
+          <p class="menu-item-desc">Champagne-infused cake, raspberry swirl, fresh raspberries</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ WINE LIST ============ -->
+  <div id="wine" class="menu-panel" style="display:none;">
+
+    <!-- Wine intro band -->
+    <div class="wine-band">
+      <p class="wine-band-label">From Our Cellar</p>
+      <p class="wine-band-title">Wines by <em>Homecoming Winery</em><br>crafted locally &amp; cellared on property</p>
+    </div>
+
+    <!-- SIGNATURE WINES -->
+    <section class="wine-section">
+      <div class="wine-category-label reveal">
+        <h2 class="wine-category-title">Signature Collection</h2>
+        <p class="wine-category-sub">Estate wines by Homecoming Winery</p>
+        <div class="wine-category-divider"></div>
+      </div>
+
+      <div class="wine-grid">
+
+        <div class="wine-card reveal">
+          <p class="wine-card-type">Red · Cabernet Sauvignon</p>
+          <h3 class="wine-card-name">Homecoming</h3>
+          <p class="wine-card-varietal">Cabernet Sauvignon · Pennsylvania</p>
+          <div class="wine-card-meta">
+            <span class="wine-card-price">$31.00 / bottle</span>
+            <span class="wine-card-abv">13% ABV</span>
+          </div>
+          <p class="wine-card-desc">An oaky masterpiece that invites you back to what matters most. Our signature, full-bodied red will make you feel right at home with rich notes of black currant and vanilla.</p>
+        </div>
+
+        <div class="wine-card reveal">
+          <p class="wine-card-type">White · Chardonnay</p>
+          <h3 class="wine-card-name">Serenade</h3>
+          <p class="wine-card-varietal">Chardonnay · Pennsylvania</p>
+          <div class="wine-card-meta">
+            <span class="wine-card-price">$24.00 / bottle</span>
+            <span class="wine-card-abv">13% ABV</span>
+          </div>
+          <p class="wine-card-desc">A buttery, oaked ballad with subtle hints of apple and pear. Smooth and balanced showcasing a beautiful refrain of this endeared variety.</p>
+        </div>
+
+        <div class="wine-card reveal">
+          <p class="wine-card-type">White · Sauvignon Blanc</p>
+          <h3 class="wine-card-name">Rhapsody</h3>
+          <p class="wine-card-varietal">Sauvignon Blanc · Pennsylvania</p>
+          <div class="wine-card-meta">
+            <span class="wine-card-price">$25.00 / bottle</span>
+            <span class="wine-card-abv">13.5% ABV</span>
+          </div>
+          <p class="wine-card-desc">This classic showcases a crisp and lively overture composed of subtle floral notes. Echoing undertones offer a smooth and clean finish for a satisfying encore.</p>
+        </div>
+
+        <div class="wine-card reveal">
+          <p class="wine-card-type">Red · Red Blend</p>
+          <h3 class="wine-card-name">Unity</h3>
+          <p class="wine-card-varietal">Merlot &amp; Petite Sirah Blend · Pennsylvania</p>
+          <div class="wine-card-meta">
+            <span class="wine-card-price">$22.00 / bottle</span>
+            <span class="wine-card-abv">13% ABV</span>
+          </div>
+          <p class="wine-card-desc">A harmony that celebrates the beauty of coming together. This bold blend offers layers of fruity perfection creating a masterful bond of flavors.</p>
+        </div>
+
+        <div class="wine-card reveal">
+          <p class="wine-card-type">White · Riesling</p>
+          <h3 class="wine-card-name">Radiant</h3>
+          <p class="wine-card-varietal">Riesling · Pennsylvania</p>
+          <div class="wine-card-meta">
+            <span class="wine-card-price">$21.00 / bottle</span>
+            <span class="wine-card-abv">12% ABV</span>
+          </div>
+          <p class="wine-card-desc">A beaming white wine with just a glimmer of sweetness and hints of apricot. Aromatic and refreshing. Like liquid sunshine in a glass.</p>
+        </div>
+
+        <div class="wine-card reveal">
+          <p class="wine-card-type">Rosé · Blend</p>
+          <h3 class="wine-card-name">Blossom</h3>
+          <p class="wine-card-varietal">Catawba Rosé · Pennsylvania</p>
+          <div class="wine-card-meta">
+            <span class="wine-card-price">$16.00 / bottle</span>
+            <span class="wine-card-abv">11% ABV</span>
+          </div>
+          <p class="wine-card-desc">A delicate pink Catawba Rosé with a sweet kiss like a peck on the cheek. Light and refreshing with fruity hints ready to bloom in your glass.</p>
+        </div>
+
+        <div class="wine-card reveal">
+          <p class="wine-card-type">Sweet Red · Concord</p>
+          <h3 class="wine-card-name">'Tis So Sweet</h3>
+          <p class="wine-card-varietal">Concord · Pennsylvania</p>
+          <div class="wine-card-meta">
+            <span class="wine-card-price">$16.00 / bottle</span>
+            <span class="wine-card-abv">11% ABV</span>
+          </div>
+          <p class="wine-card-desc">Lively Concord with a smile in every sip. A vibrant and familiar grape juice elegantly matured and ready to sweeten your celebrations.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- HOUSE WINES -->
+    <section class="wine-section">
+      <div class="wine-category-label reveal">
+        <h2 class="wine-category-title">House Selections</h2>
+        <p class="wine-category-sub">Everyday favorites</p>
+        <div class="wine-category-divider"></div>
+      </div>
+
+      <div class="wine-grid">
+
+        <div class="wine-card reveal">
+          <p class="wine-card-type">Red Blend</p>
+          <h3 class="wine-card-name">Saylors Red</h3>
+          <p class="wine-card-varietal">Red Blend</p>
+          <div class="wine-card-meta">
+            <span class="wine-card-price">$15.00 / bottle</span>
+            <span class="wine-card-abv">13% ABV</span>
+          </div>
+          <p class="wine-card-desc">A classic off-dry red with pronounced grape notes. Well-balanced and classic.</p>
+        </div>
+
+        <div class="wine-card reveal">
+          <p class="wine-card-type">White Blend</p>
+          <h3 class="wine-card-name">Saylors White</h3>
+          <p class="wine-card-varietal">Niagara White Blend</p>
+          <div class="wine-card-meta">
+            <span class="wine-card-price">$15.00 / bottle</span>
+            <span class="wine-card-abv">12% ABV</span>
+          </div>
+          <p class="wine-card-desc">A fruity Niagara-based off-dry white blend. Smooth, well-balanced, elegant.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SEASONAL / LIMITED -->
+    <section class="wine-section">
+      <div class="wine-category-label reveal">
+        <h2 class="wine-category-title">Seasonal &amp; Limited</h2>
+        <p class="wine-category-sub">While they last</p>
+        <div class="wine-category-divider"></div>
+      </div>
+
+      <div class="wine-grid">
+
+        <div class="wine-card reveal">
+          <p class="wine-card-type">Red · Merlot · Limited Edition</p>
+          <h3 class="wine-card-name">Home for the Holidays</h3>
+          <p class="wine-card-varietal">Merlot · Pennsylvania</p>
+          <div class="wine-card-meta">
+            <span class="wine-card-price"><del>$24.00</del> $19.20 / bottle</span>
+            <span class="wine-card-abv">12.5% ABV</span>
+            <span class="wine-card-badge">Club Members Only</span>
+          </div>
+          <p class="wine-card-desc">Sentiments of glad tidings, peace on earth, and goodwill toward men will unfurl with every sip of this limited edition Christmas craft. Seasoned with maple syrup, nutmeg, and a hint of cinnamon to make your holiday celebrations merry and bright. Serves best at room temperature or slightly warmed.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- SEASONAL NOTE -->
+  <div class="menu-footer-note">
+    <p>Menu changes seasonally. Please inquire about daily specials,<br>dietary accommodations, and wines available by the glass.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <h2 class="footer-logo">SAYLORS INN</h2>
+    <p class="footer-formerly">formerly Ye Olde Saylors Inne</p>
+    <p class="footer-info">
+      798 State Route 115, Saylorsburg, PA 18353<br>
+      <a href="tel:5709923615">570-992-3615</a><br>
+      Tuesday – Sunday, 4:00 – 9:00 PM
+    </p>
+    <p class="footer-ornament">✦ ✦ ✦</p>
+    <p class="footer-copy">&copy; 2026 Saylors Inn. All rights reserved.</p>
+    <p class="footer-credit">Website by <a href="https://instinctive.xyz/built-by?utm_source=SAYLORS_INN&utm_medium=footer&utm_campaign=website_credit" target="_blank" rel="noopener">Instinctive Marketing, Technology &amp; Design</a></p>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Menu tab switching
+    const tabs = document.querySelectorAll('.menu-tab');
+    const panels = document.querySelectorAll('.menu-panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        const target = tab.dataset.target;
+        panels.forEach(p => {
+          p.style.display = p.id === target ? 'block' : 'none';
+        });
+
+        // Observe reveals in newly visible panel
+        document.querySelectorAll(`#${target} .reveal`).forEach(el => {
+          if (!el.classList.contains('visible')) {
+            observer.observe(el);
+          }
+        });
+
+        // Scroll to top of content
+        document.querySelector('.menu-tabs').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.02, rootMargin: '0px 0px -20px 0px' });
+
+    document.querySelectorAll('#food .reveal').forEach(el => observer.observe(el));
+
+    // Check for wine hash
+    if (window.location.hash === '#wine-list') {
+      tabs.forEach(t => t.classList.remove('active'));
+      document.querySelector('[data-target="wine"]').classList.add('active');
+      panels.forEach(p => {
+        p.style.display = p.id === 'wine' ? 'block' : 'none';
+      });
+      document.querySelectorAll('#wine .reveal').forEach(el => observer.observe(el));
+    }
+  </script>
+
+</body>
+</html>
