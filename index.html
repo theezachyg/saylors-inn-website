@@ -246,12 +246,6 @@
       object-fit: cover;
       opacity: 0.15;
       filter: blur(2px) grayscale(0.3);
-      transform: scale(1.1);
-      transition: transform 20s ease-out;
-    }
-
-    .hero:hover .hero-background-image {
-      transform: scale(1.05);
     }
 
     .hero-logo-icon,
@@ -2207,19 +2201,6 @@
     });
 
     reveals.forEach(el => revealObserver.observe(el));
-
-    // ============ PARALLAX EFFECT ============
-    const heroBackground = document.querySelector('.hero-background-image');
-
-    if (heroBackground && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      window.addEventListener('scroll', () => {
-        const scrolled = window.scrollY;
-        const parallaxSpeed = 0.5;
-        if (scrolled < window.innerHeight) {
-          heroBackground.style.transform = `translateY(${scrolled * parallaxSpeed}px) scale(1.1)`;
-        }
-      });
-    }
 
     // ============ SMOOTH SCROLL FOR ANCHOR LINKS ============
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
