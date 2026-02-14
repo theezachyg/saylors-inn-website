@@ -218,6 +218,10 @@
       overflow: hidden;
     }
 
+    .hero::before {
+      display: none;
+    }
+
     .hero::after {
       content: '';
       position: absolute;
@@ -402,7 +406,24 @@
 
     /* ============ SECTION STYLES ============ */
     section {
-      padding: 7rem 2rem;
+      padding: 5rem 2rem;
+      position: relative;
+    }
+
+    section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-divider), transparent);
+      opacity: 0.5;
+    }
+
+    section:first-of-type::before {
+      display: none;
     }
 
     .section-label {
@@ -410,7 +431,7 @@
       font-size: 0.7rem;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--color-accent);
+      color: var(--color-stone);
       text-align: center;
       margin-bottom: 1rem;
     }
@@ -426,18 +447,23 @@
     }
 
     .section-divider {
-      width: 40px;
-      height: 1px;
+      width: 60px;
+      height: 2px;
       background: var(--color-blue);
-      margin: 1.5rem auto 3rem;
+      margin: 1.5rem auto 3.5rem;
     }
 
     /* ============ ABOUT SECTION ============ */
     .about {
-      background: 
+      background:
         radial-gradient(ellipse at 60% 40%, rgba(107, 138, 158, 0.07) 0%, transparent 60%),
         var(--color-warm-white);
       position: relative;
+      padding: 6rem 2rem;
+    }
+
+    .about::before {
+      display: none;
     }
 
     .about-content {
@@ -467,12 +493,13 @@
     /* ============ ORNAMENTAL BAND ============ */
     .ornamental-band {
       background: var(--color-primary-deep);
-      padding: 3.5rem 2rem;
+      padding: 4rem 2rem;
       text-align: center;
       position: relative;
       overflow: hidden;
       background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='12' y='12' width='16' height='16' rx='3' ry='3' transform='rotate(45 20 20)' fill='none' stroke='%23C8B88A' stroke-width='0.6' opacity='0.12'/%3E%3C/svg%3E");
       background-size: 36px 36px;
+      margin: 3rem 0;
     }
 
     .ornamental-band::before {
@@ -515,6 +542,11 @@
       background:
         radial-gradient(ellipse at 20% 50%, rgba(107, 138, 158, 0.05) 0%, transparent 50%),
         var(--color-cream);
+      padding: 6rem 2rem;
+    }
+
+    .menu::before {
+      display: none;
     }
 
     .menu-intro {
@@ -687,6 +719,11 @@
       background: var(--color-warm-white);
       position: relative;
       overflow: hidden;
+      padding: 6rem 2rem;
+    }
+
+    .wine::before {
+      display: none;
     }
 
     .wine-content {
@@ -861,9 +898,15 @@
       overflow: hidden;
       background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='12' y='12' width='16' height='16' rx='3' ry='3' transform='rotate(45 20 20)' fill='none' stroke='%23C8B88A' stroke-width='0.6' opacity='0.12'/%3E%3C/svg%3E");
       background-size: 36px 36px;
+      padding: 6rem 2rem;
+      margin: 3rem 0;
     }
 
     .order::before {
+      display: none;
+    }
+
+    .order::after {
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0;
@@ -989,6 +1032,11 @@
     .visit {
       background: var(--color-warm-white);
       position: relative;
+      padding: 6rem 2rem;
+    }
+
+    .visit::before {
+      display: none;
     }
 
     .visit-grid {
@@ -1104,6 +1152,10 @@
       position: relative;
     }
 
+    .gallery::before {
+      display: none;
+    }
+
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -1201,6 +1253,10 @@
       position: relative;
     }
 
+    .social-proof::before {
+      display: none;
+    }
+
     .testimonials-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -1266,6 +1322,10 @@
         radial-gradient(ellipse at 20% 50%, rgba(107, 138, 158, 0.06) 0%, transparent 50%),
         var(--color-cream);
       text-align: center;
+    }
+
+    .instagram-feed::before {
+      display: none;
     }
 
     .instagram-grid {
