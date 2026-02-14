@@ -117,6 +117,43 @@
     .nav-toggle span:nth-child(2) { top: 9px; }
     .nav-toggle span:nth-child(3) { top: 18px; }
 
+    /* ============ ACCESSIBILITY ============ */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--color-primary);
+      color: var(--color-warm-white);
+      padding: 0.75rem 1.5rem;
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 10000;
+      transition: top 0.3s ease;
+    }
+
+    .skip-link:focus {
+      top: 0;
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    *:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
     /* ============ PAGE HEADER ============ */
     .page-header {
       padding: 9rem 2rem 3rem;
@@ -275,6 +312,13 @@
       margin-bottom: 1.8rem;
       padding-bottom: 1.8rem;
       border-bottom: 1px solid rgba(200, 184, 138, 0.15);
+      transition: transform 0.3s ease, padding-left 0.3s ease;
+      cursor: pointer;
+    }
+
+    .menu-item:hover {
+      transform: translateX(8px);
+      padding-left: 0.5rem;
     }
 
     .menu-item:last-child {
@@ -401,12 +445,15 @@
       background: var(--color-cream);
       border: 1px solid rgba(200, 184, 138, 0.2);
       position: relative;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 16px rgba(42, 33, 24, 0.04);
+      backdrop-filter: blur(10px);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  box-shadow 0.4s ease;
     }
 
     .wine-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(42, 33, 24, 0.08);
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 12px 40px rgba(42, 33, 24, 0.12);
     }
 
     .wine-card::before {
@@ -537,6 +584,217 @@
       max-width: 600px;
       margin: 0 auto;
       line-height: 1.8;
+    }
+
+    /* ============ MENU SEARCH & FILTER ============ */
+    .menu-search-bar {
+      max-width: 600px;
+      margin: 2rem auto;
+      position: relative;
+    }
+
+    .menu-search-input {
+      width: 100%;
+      padding: 1rem 3rem 1rem 1.5rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      border: 2px solid var(--color-divider);
+      border-radius: 50px;
+      background: var(--color-warm-white);
+      color: var(--color-ink);
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(42, 33, 24, 0.04);
+    }
+
+    .menu-search-input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 4px 16px rgba(44, 94, 74, 0.12);
+    }
+
+    .menu-search-icon {
+      position: absolute;
+      right: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-stone);
+      pointer-events: none;
+    }
+
+    .menu-filter-tags {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1.5rem auto;
+      max-width: 800px;
+    }
+
+    .filter-tag {
+      padding: 0.5rem 1.25rem;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--color-warm-white);
+      color: var(--color-stone);
+      border: 1px solid var(--color-divider);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-tag:hover,
+    .filter-tag.active {
+      background: var(--color-primary);
+      color: var(--color-warm-white);
+      border-color: var(--color-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(44, 94, 74, 0.2);
+    }
+
+    /* ============ BACK TO TOP ============ */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      background: var(--color-primary);
+      color: var(--color-warm-white);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: 999;
+      box-shadow: 0 4px 16px rgba(44, 94, 74, 0.3);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background: var(--color-blue);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(107, 138, 158, 0.4);
+    }
+
+    .back-to-top svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* ============ MOBILE DRAWER ============ */
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 80%;
+      max-width: 360px;
+      height: 100vh;
+      background: rgba(253, 251, 246, 0.98);
+      backdrop-filter: blur(20px);
+      z-index: 10001;
+      box-shadow: -4px 0 40px rgba(42, 33, 24, 0.2);
+      transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      right: 0;
+    }
+
+    .mobile-drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(26, 61, 47, 0.6);
+      z-index: 10000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .mobile-drawer-overlay.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-drawer-header {
+      padding: 2rem;
+      border-bottom: 1px solid var(--color-divider);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mobile-drawer-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--color-ink);
+      cursor: pointer;
+      padding: 0.5rem;
+      transition: color 0.3s ease;
+    }
+
+    .mobile-drawer-close:hover {
+      color: var(--color-primary);
+    }
+
+    .mobile-drawer-links {
+      padding: 1rem 0;
+      list-style: none;
+    }
+
+    .mobile-drawer-links li {
+      border-bottom: 1px solid rgba(200, 184, 138, 0.15);
+    }
+
+    .mobile-drawer-links a {
+      display: block;
+      padding: 1.25rem 2rem;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .mobile-drawer-links a::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--color-blue);
+      transition: width 0.3s ease;
+    }
+
+    .mobile-drawer-links a:hover {
+      padding-left: 2.5rem;
+      color: var(--color-blue);
+    }
+
+    .mobile-drawer-links a:hover::before {
+      width: 1rem;
     }
 
     /* ============ FOOTER ============ */
@@ -685,6 +943,32 @@
 </head>
 <body>
 
+  <!-- SKIP LINK -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- MOBILE DRAWER OVERLAY -->
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay"></div>
+
+  <!-- MOBILE DRAWER -->
+  <aside class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-header">
+      <span style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--color-primary);">Menu</span>
+      <button class="mobile-drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="mobile-drawer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">Our Story</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="index.html#wine">Wine</a></li>
+      <li><a href="index.html#gallery">Gallery</a></li>
+      <li><a href="index.html#order">Order</a></li>
+      <li><a href="index.html#visit">Visit Us</a></li>
+    </ul>
+    <div style="padding: 2rem; text-align: center; border-top: 1px solid var(--color-divider); margin-top: 2rem;">
+      <a href="tel:5709923615" style="display: block; font-family: var(--font-display); font-size: 1.4rem; color: var(--color-primary); text-decoration: none; margin-bottom: 1rem;">570-992-3615</a>
+    </div>
+  </aside>
+
   <!-- NAV -->
   <nav>
     <ul class="nav-links" id="navLinks">
@@ -717,11 +1001,34 @@
     <button class="menu-tab" data-target="wine">Wine List</button>
   </div>
 
+  <!-- MENU SEARCH BAR -->
+  <div class="menu-search-bar" style="padding: 2rem 2rem 0;">
+    <input
+      type="text"
+      id="menuSearch"
+      class="menu-search-input"
+      placeholder="Search menu items..."
+      aria-label="Search menu">
+    <svg class="menu-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"></circle>
+      <path d="m21 21-4.35-4.35"></path>
+    </svg>
+  </div>
+
+  <!-- FILTER TAGS -->
+  <div class="menu-filter-tags" id="filterTags">
+    <button class="filter-tag active" data-filter="all">All</button>
+    <button class="filter-tag" data-filter="appetizers">Appetizers</button>
+    <button class="filter-tag" data-filter="soups-salads">Soups & Salads</button>
+    <button class="filter-tag" data-filter="entrees">Entrées</button>
+    <button class="filter-tag" data-filter="desserts">Desserts</button>
+  </div>
+
   <!-- ============ FOOD MENU ============ -->
-  <div id="food" class="menu-panel">
+  <div id="food" class="menu-panel" id="main-content">
 
     <!-- APPETIZERS -->
-    <section class="menu-section">
+    <section class="menu-section" data-category="appetizers">
       <div class="menu-content reveal">
         <div class="menu-cat-header">
           <p class="menu-cat-label">To Start</p>
@@ -777,7 +1084,7 @@
     </section>
 
     <!-- SOUPS & SALADS -->
-    <section class="menu-section">
+    <section class="menu-section" data-category="soups-salads">
       <div class="menu-content reveal">
         <div class="menu-cat-header">
           <p class="menu-cat-label">Fresh &amp; Warm</p>
@@ -824,7 +1131,7 @@
     </section>
 
     <!-- ENTRÉES -->
-    <section class="menu-section">
+    <section class="menu-section" data-category="entrees">
       <div class="menu-content reveal">
         <div class="menu-cat-header">
           <p class="menu-cat-label">The Main Course</p>
@@ -889,7 +1196,7 @@
     </section>
 
     <!-- DESSERTS -->
-    <section class="menu-section">
+    <section class="menu-section" data-category="desserts">
       <div class="menu-content reveal">
         <div class="menu-cat-header">
           <p class="menu-cat-label">A Sweet Ending</p>
@@ -1094,6 +1401,13 @@
     <p>Menu changes seasonally. Please inquire about daily specials,<br>dietary accommodations, and wines available by the glass.</p>
   </div>
 
+  <!-- BACK TO TOP BUTTON -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
   <!-- FOOTER -->
   <footer>
     <h2 class="footer-logo">SAYLORS INN</h2>
@@ -1109,14 +1423,41 @@
   </footer>
 
   <script>
-    // Mobile nav toggle
+    // ============ NAVIGATION ============
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
-    navToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
+    const drawerClose = document.getElementById('drawerClose');
+
+    // Mobile drawer toggle
+    function openDrawer() {
+      mobileDrawer.classList.add('open');
+      mobileDrawerOverlay.classList.add('visible');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      mobileDrawer.classList.remove('open');
+      mobileDrawerOverlay.classList.remove('visible');
+      document.body.style.overflow = '';
+    }
+
+    navToggle.addEventListener('click', openDrawer);
+    drawerClose.addEventListener('click', closeDrawer);
+    mobileDrawerOverlay.addEventListener('click', closeDrawer);
+
+    document.querySelectorAll('.mobile-drawer-links a').forEach(a => {
+      a.addEventListener('click', closeDrawer);
     });
 
-    // Menu tab switching
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+        closeDrawer();
+      }
+    });
+
+    // ============ MENU TAB SWITCHING ============
     const tabs = document.querySelectorAll('.menu-tab');
     const panels = document.querySelectorAll('.menu-panel');
 
@@ -1130,6 +1471,16 @@
           p.style.display = p.id === target ? 'block' : 'none';
         });
 
+        // Reset search and filters when switching tabs
+        if (target === 'food') {
+          document.getElementById('menuSearch').value = '';
+          filterTags.forEach(tag => {
+            tag.classList.remove('active');
+            if (tag.dataset.filter === 'all') tag.classList.add('active');
+          });
+          menuSections.forEach(section => section.style.display = 'block');
+        }
+
         // Observe reveals in newly visible panel
         document.querySelectorAll(`#${target} .reveal`).forEach(el => {
           if (!el.classList.contains('visible')) {
@@ -1137,20 +1488,105 @@
           }
         });
 
-        // Scroll to top of content
         document.querySelector('.menu-tabs').scrollIntoView({ behavior: 'smooth' });
       });
     });
 
-    // Scroll reveal
+    // ============ MENU SEARCH FUNCTIONALITY ============
+    const menuSearch = document.getElementById('menuSearch');
+    const menuSections = document.querySelectorAll('.menu-section');
+    const menuItems = document.querySelectorAll('.menu-item');
+
+    menuSearch.addEventListener('input', (e) => {
+      const searchTerm = e.target.value.toLowerCase();
+
+      menuItems.forEach(item => {
+        const itemName = item.querySelector('.menu-item-name').textContent.toLowerCase();
+        const itemDesc = item.querySelector('.menu-item-desc')?.textContent.toLowerCase() || '';
+        const matches = itemName.includes(searchTerm) || itemDesc.includes(searchTerm);
+
+        item.style.display = matches ? 'block' : 'none';
+      });
+
+      // Hide sections with no visible items
+      menuSections.forEach(section => {
+        const visibleItems = section.querySelectorAll('.menu-item[style="display: block;"], .menu-item:not([style*="display"])');
+        const hasVisibleItems = Array.from(section.querySelectorAll('.menu-item')).some(item =>
+          item.style.display !== 'none'
+        );
+        section.style.display = hasVisibleItems || searchTerm === '' ? 'block' : 'none';
+      });
+    });
+
+    // ============ MENU FILTER FUNCTIONALITY ============
+    const filterTags = document.querySelectorAll('.filter-tag');
+
+    filterTags.forEach(tag => {
+      tag.addEventListener('click', () => {
+        const filterValue = tag.dataset.filter;
+
+        // Update active state
+        filterTags.forEach(t => t.classList.remove('active'));
+        tag.classList.add('active');
+
+        // Clear search
+        menuSearch.value = '';
+
+        // Filter sections
+        if (filterValue === 'all') {
+          menuSections.forEach(section => section.style.display = 'block');
+          menuItems.forEach(item => item.style.display = 'block');
+        } else {
+          menuSections.forEach(section => {
+            if (section.dataset.category === filterValue) {
+              section.style.display = 'block';
+              section.querySelectorAll('.menu-item').forEach(item => item.style.display = 'block');
+            } else {
+              section.style.display = 'none';
+            }
+          });
+        }
+
+        // Scroll to first visible section
+        const firstVisible = Array.from(menuSections).find(s => s.style.display !== 'none');
+        if (firstVisible) {
+          firstVisible.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ============ BACK TO TOP BUTTON ============
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // ============ SCROLL REVEAL ============
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
+      entries.forEach((entry, index) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 60);
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.02, rootMargin: '0px 0px -20px 0px' });
+    }, {
+      threshold: 0.05,
+      rootMargin: '0px 0px -40px 0px'
+    });
 
     document.querySelectorAll('#food .reveal').forEach(el => observer.observe(el));
 

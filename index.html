@@ -155,6 +155,51 @@
     .nav-toggle span:nth-child(2) { top: 9px; }
     .nav-toggle span:nth-child(3) { top: 18px; }
 
+    /* ============ ACCESSIBILITY ============ */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--color-primary);
+      color: var(--color-warm-white);
+      padding: 0.75rem 1.5rem;
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 10000;
+      transition: top 0.3s ease;
+    }
+
+    .skip-link:focus {
+      top: 0;
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    *:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--color-blue);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
     /* ============ HERO SECTION ============ */
     .hero {
       min-height: 100vh;
@@ -165,10 +210,53 @@
       text-align: center;
       position: relative;
       background:
-        radial-gradient(ellipse at 30% 20%, rgba(44, 94, 74, 0.06) 0%, transparent 60%),
-        radial-gradient(ellipse at 70% 80%, rgba(107, 138, 158, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 30% 20%, rgba(44, 94, 74, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 80%, rgba(107, 138, 158, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(200, 184, 138, 0.03) 0%, transparent 70%),
         var(--color-cream);
       padding: 6rem 2rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(44,94,74,0.02)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .hero-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-background-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.15;
+      filter: blur(2px) grayscale(0.3);
+      transform: scale(1.1);
+      transition: transform 20s ease-out;
+    }
+
+    .hero:hover .hero-background-image {
+      transform: scale(1.05);
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
     }
 
     .hero-ornament-top,
@@ -451,6 +539,15 @@
       background: var(--color-warm-white);
       border: 1px solid rgba(200, 184, 138, 0.2);
       position: relative;
+      box-shadow: 0 4px 20px rgba(42, 33, 24, 0.04), 0 1px 4px rgba(42, 33, 24, 0.02);
+      backdrop-filter: blur(10px);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .menu-category:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(42, 33, 24, 0.08), 0 4px 12px rgba(42, 33, 24, 0.04);
     }
 
     .menu-category::before {
@@ -547,13 +644,41 @@
       background: var(--color-primary);
       padding: 1rem 3rem;
       text-decoration: none;
-      transition: all 0.3s ease;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
       border: 1px solid var(--color-primary);
+      box-shadow: 0 4px 12px rgba(44, 94, 74, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-menu::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s ease, height 0.6s ease;
+    }
+
+    .btn-menu:hover::before {
+      width: 300px;
+      height: 300px;
     }
 
     .btn-menu:hover {
       background: var(--color-blue);
       border-color: var(--color-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(107, 138, 158, 0.3);
+    }
+
+    .btn-menu:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(44, 94, 74, 0.2);
     }
 
     /* ============ WINE SECTION ============ */
@@ -976,6 +1101,433 @@
     .btn-directions:hover {
       background: var(--color-blue);
       border-color: var(--color-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(107, 138, 158, 0.25);
+    }
+
+    /* ============ GALLERY SECTION ============ */
+    .gallery {
+      padding: 6rem 2rem;
+      background: var(--color-cream);
+      position: relative;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: var(--color-parchment);
+      border-radius: 4px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(42, 33, 24, 0.06);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  box-shadow 0.4s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(42, 33, 24, 0.12);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-item-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(26, 61, 47, 0.9), transparent);
+      padding: 1.5rem;
+      color: var(--color-parchment);
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-item-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Image placeholder styling */
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--color-parchment) 0%, var(--color-cream) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-stone);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .img-placeholder::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    /* ============ SOCIAL PROOF SECTION ============ */
+    .social-proof {
+      padding: 6rem 2rem;
+      background: var(--color-warm-white);
+      position: relative;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 3rem auto 0;
+    }
+
+    .testimonial-card {
+      background: var(--color-cream);
+      padding: 2.5rem;
+      border: 1px solid rgba(200, 184, 138, 0.2);
+      position: relative;
+      box-shadow: 0 4px 20px rgba(42, 33, 24, 0.04);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(42, 33, 24, 0.08);
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 1rem;
+      left: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 5rem;
+      color: var(--color-accent);
+      opacity: 0.2;
+      line-height: 1;
+    }
+
+    .testimonial-text {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-author {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      letter-spacing: 0.05em;
+    }
+
+    .testimonial-rating {
+      color: var(--color-accent);
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ============ INSTAGRAM FEED ============ */
+    .instagram-feed {
+      padding: 6rem 2rem;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(107, 138, 158, 0.06) 0%, transparent 50%),
+        var(--color-cream);
+      text-align: center;
+    }
+
+    .instagram-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      max-width: 1200px;
+      margin: 3rem auto 0;
+    }
+
+    .instagram-item {
+      aspect-ratio: 1;
+      background: var(--color-parchment);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .instagram-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 24px rgba(42, 33, 24, 0.12);
+      z-index: 10;
+    }
+
+    .instagram-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .instagram-cta {
+      margin-top: 2.5rem;
+    }
+
+    .btn-instagram {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-warm-white);
+      background: linear-gradient(135deg, #833AB4, #FD1D1D, #F77737);
+      padding: 1rem 2.5rem;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 16px rgba(131, 58, 180, 0.3);
+    }
+
+    .btn-instagram:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(131, 58, 180, 0.4);
+    }
+
+    /* ============ BACK TO TOP BUTTON ============ */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      background: var(--color-primary);
+      color: var(--color-warm-white);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: 999;
+      box-shadow: 0 4px 16px rgba(44, 94, 74, 0.3);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background: var(--color-blue);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(107, 138, 158, 0.4);
+    }
+
+    .back-to-top svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* ============ STICKY RESERVATION CTA ============ */
+    .sticky-reservation {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--color-accent);
+      color: var(--color-primary-deep);
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      z-index: 998;
+      box-shadow: 0 8px 32px rgba(44, 94, 74, 0.25);
+      backdrop-filter: blur(10px);
+      border: 2px solid var(--color-accent);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .sticky-reservation.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .sticky-reservation:hover {
+      background: var(--color-accent-light);
+      border-color: var(--color-accent-light);
+      transform: translateX(-50%) translateY(-4px);
+      box-shadow: 0 12px 40px rgba(44, 94, 74, 0.35);
+    }
+
+    /* ============ MOBILE DRAWER MENU ============ */
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 80%;
+      max-width: 360px;
+      height: 100vh;
+      background: rgba(253, 251, 246, 0.98);
+      backdrop-filter: blur(20px);
+      z-index: 10001;
+      box-shadow: -4px 0 40px rgba(42, 33, 24, 0.2);
+      transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      right: 0;
+    }
+
+    .mobile-drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(26, 61, 47, 0.6);
+      z-index: 10000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .mobile-drawer-overlay.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-drawer-header {
+      padding: 2rem;
+      border-bottom: 1px solid var(--color-divider);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mobile-drawer-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--color-ink);
+      cursor: pointer;
+      padding: 0.5rem;
+      transition: color 0.3s ease;
+    }
+
+    .mobile-drawer-close:hover {
+      color: var(--color-primary);
+    }
+
+    .mobile-drawer-links {
+      padding: 1rem 0;
+      list-style: none;
+    }
+
+    .mobile-drawer-links li {
+      border-bottom: 1px solid rgba(200, 184, 138, 0.15);
+    }
+
+    .mobile-drawer-links a {
+      display: block;
+      padding: 1.25rem 2rem;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .mobile-drawer-links a::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--color-blue);
+      transition: width 0.3s ease;
+    }
+
+    .mobile-drawer-links a:hover {
+      padding-left: 2.5rem;
+      color: var(--color-blue);
+    }
+
+    .mobile-drawer-links a:hover::before {
+      width: 1rem;
+    }
+
+    .mobile-drawer-footer {
+      padding: 2rem;
+      text-align: center;
+      border-top: 1px solid var(--color-divider);
+      margin-top: 2rem;
+    }
+
+    .mobile-drawer-phone {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--color-primary);
+      text-decoration: none;
+      margin-bottom: 1rem;
     }
 
     /* ============ FOOTER ============ */
@@ -1180,12 +1732,39 @@
 </head>
 <body>
 
+  <!-- SKIP LINK -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- MOBILE DRAWER OVERLAY -->
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay"></div>
+
+  <!-- MOBILE DRAWER -->
+  <aside class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-header">
+      <span style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--color-primary);">Menu</span>
+      <button class="mobile-drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="mobile-drawer-links">
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="#wine">Wine</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#order">Order</a></li>
+      <li><a href="#visit">Visit Us</a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <a href="tel:5709923615" class="mobile-drawer-phone">570-992-3615</a>
+      <a href="#" class="btn-order" style="display: inline-block; font-size: 0.7rem; padding: 0.8rem 2rem;">Reserve a Table</a>
+    </div>
+  </aside>
+
   <!-- NAVIGATION -->
   <nav id="mainNav">
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">Our Story</a></li>
       <li><a href="menu.html">Menu</a></li>
       <li><a href="#wine">Wine</a></li>
+      <li><a href="#gallery">Gallery</a></li>
       <li><a href="#order">Order</a></li>
       <li><a href="#visit">Visit Us</a></li>
     </ul>
@@ -1195,7 +1774,10 @@
   </nav>
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" id="main-content">
+    <div class="hero-background">
+      <div class="img-placeholder hero-background-image" style="width: 100%; height: 100%;">Hero Background Image</div>
+    </div>
     <div class="hero-ornament-top"></div>
     <div class="hero-logo-icon"><svg viewBox="0 0 400 395" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 380 L60 90 Q60 60 90 50 L170 30 Q200 25 230 30 L310 50 Q340 60 340 90 L340 380"/><rect x="45" y="175" width="310" height="18" rx="3"/><path d="M120 380 L120 270 Q120 225 200 220 Q280 225 280 270 L280 380"/><path d="M68 170 L68 130 Q75 122 105 120 L130 122 Q142 128 140 140 L138 170 Z"/><path d="M140 172 L143 128 Q155 115 185 118 L200 120 Q210 125 208 145 L205 172 Z"/><path d="M205 172 L210 125 Q218 112 245 115 L268 118 Q278 125 275 140 L270 172 Z"/><path d="M270 172 L278 135 Q285 120 310 125 L330 132 Q338 140 335 160 L332 172 Z"/><path d="M65 128 L66 88 Q72 68 100 62 L120 58 Q138 60 140 78 L138 128 Z"/><path d="M140 125 L142 75 Q148 55 180 48 L210 45 Q230 48 232 70 L230 125 Z"/><path d="M230 125 L234 68 Q240 52 270 55 L300 60 Q320 68 322 85 L325 125 Z"/><path d="M90 62 L100 38 Q120 28 155 30 L170 35 Q175 45 168 60 Z"/><path d="M168 58 L172 33 Q190 25 215 27 L235 32 Q240 42 235 58 Z"/><path d="M235 56 L238 35 Q255 30 285 40 L305 50 Q312 58 308 65 Z"/><path d="M65 195 L65 240 Q70 255 85 258 L108 255 Q118 248 118 235 L118 195 Z"/><path d="M65 258 L65 310 Q68 325 85 328 L108 326 Q118 318 118 305 L118 255 Z"/><path d="M65 328 L65 380 L118 380 L118 325 Q108 322 85 326 Q68 330 65 328 Z"/><path d="M282 195 L282 238 Q288 255 305 258 L325 255 Q335 248 335 235 L335 195 Z"/><path d="M282 256 L282 310 Q288 325 305 328 L325 326 Q335 318 335 305 L335 255 Z"/><path d="M282 326 L282 380 L335 380 L335 325 Q325 322 305 326 Q288 330 282 326 Z"/><path d="M118 260 L118 305 Q125 315 138 310 Q145 298 140 275 Q135 258 125 255 Z"/><path d="M118 195 L118 258 Q128 262 138 255 Q148 240 145 225 Q140 200 130 195 Z"/><path d="M282 260 L282 305 Q275 315 262 310 Q255 298 260 275 Q265 258 275 255 Z"/><path d="M282 195 L282 258 Q272 262 262 255 Q252 240 255 225 Q260 200 270 195 Z"/><path d="M178 222 L190 200 Q200 195 210 200 L222 222 Q210 228 200 228 Q190 228 178 222 Z"/><path class="flame-a" d="M170 380 Q164 352 168 330 Q172 314 178 300 Q182 290 186 276 Q188 286 192 298 Q196 310 192 322 Q198 316 196 332 Q194 348 192 364" fill="#8B4049" stroke="none" opacity="0.7"/><path class="flame-b" d="M190 380 Q184 356 186 332 Q188 314 194 296 Q198 282 202 266 Q204 258 208 248 Q210 260 214 274 Q220 290 216 306 Q224 296 222 312 Q220 328 218 340 Q224 334 222 350 Q218 366 214 376" fill="#8B4049" stroke="none" opacity="0.85"/><path class="flame-c" d="M220 380 Q226 360 228 340 Q230 322 226 306 Q222 294 224 282 Q228 292 232 304 Q236 296 234 312 Q232 328 230 344 Q234 336 232 356 Q228 372 226 380" fill="#8B4049" stroke="none" opacity="0.5"/><path class="flame-wl" d="M158 380 Q154 364 158 348 Q162 336 158 324 Q162 332 166 342 Q164 350 162 366" fill="none" stroke="#8B4049" stroke-width="1.5" opacity="0.25"/><path class="flame-wr" d="M236 380 Q242 362 244 344 Q242 332 238 322 Q242 330 244 340 Q244 356 240 372" fill="none" stroke="#8B4049" stroke-width="1.5" opacity="0.2"/><line x1="40" y1="380" x2="360" y2="380" stroke-width="3"/><rect x="40" y="380" width="320" height="12" rx="2"/></svg></div>
     <p class="hero-est">Est. 1906 · Saylorsburg, Pennsylvania</p>
@@ -1248,6 +1830,42 @@
     </div>
 
     <p class="menu-note reveal">Menu changes seasonally. Please inquire about daily specials and dietary accommodations.</p>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="reveal">
+      <p class="section-label">Visual Story</p>
+      <h2 class="section-title">Experience the Atmosphere</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="gallery-grid reveal">
+      <div class="gallery-item">
+        <div class="img-placeholder">Dining Room</div>
+        <div class="gallery-item-overlay">Our Cozy Dining Room</div>
+      </div>
+      <div class="gallery-item">
+        <div class="img-placeholder">Signature Dish</div>
+        <div class="gallery-item-overlay">Steak Au Poivre</div>
+      </div>
+      <div class="gallery-item">
+        <div class="img-placeholder">Wine Cellar</div>
+        <div class="gallery-item-overlay">Homecoming Wine Cellar</div>
+      </div>
+      <div class="gallery-item">
+        <div class="img-placeholder">Exterior View</div>
+        <div class="gallery-item-overlay">Historic Charm</div>
+      </div>
+      <div class="gallery-item">
+        <div class="img-placeholder">Plated Entree</div>
+        <div class="gallery-item-overlay">Herb & Garlic Salmon</div>
+      </div>
+      <div class="gallery-item">
+        <div class="img-placeholder">Bar Area</div>
+        <div class="gallery-item-overlay">Wine Bar</div>
+      </div>
+    </div>
   </section>
 
   <!-- WINE -->
@@ -1337,6 +1955,72 @@
     <p class="order-note reveal">Availability and delivery radius may vary by platform. Prices may differ from in-house dining.</p>
   </section>
 
+  <!-- SOCIAL PROOF -->
+  <section class="social-proof">
+    <div class="reveal">
+      <p class="section-label">What Our Guests Say</p>
+      <h2 class="section-title">Guest Reviews</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-rating">★★★★★</div>
+        <p class="testimonial-text">Absolutely wonderful dining experience! The Steak Au Poivre was cooked to perfection, and the Homecoming wines paired beautifully. The historic ambiance makes every visit special.</p>
+        <p class="testimonial-author">— Sarah M.</p>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="testimonial-rating">★★★★★</div>
+        <p class="testimonial-text">This hidden gem in the Poconos never disappoints. The service is impeccable, and the seasonal menu always offers something new. The wine cellar is a must-see!</p>
+        <p class="testimonial-author">— Michael R.</p>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="testimonial-rating">★★★★★</div>
+        <p class="testimonial-text">From the warm welcome to the last bite of bread pudding, everything was perfect. The atmosphere is cozy and elegant. We'll definitely be back!</p>
+        <p class="testimonial-author">— Jennifer K.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM FEED -->
+  <section class="instagram-feed">
+    <div class="reveal">
+      <p class="section-label">Follow Us</p>
+      <h2 class="section-title">@SaylorsInn on Instagram</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="instagram-grid reveal">
+      <div class="instagram-item">
+        <div class="img-placeholder">Instagram Post 1</div>
+      </div>
+      <div class="instagram-item">
+        <div class="img-placeholder">Instagram Post 2</div>
+      </div>
+      <div class="instagram-item">
+        <div class="img-placeholder">Instagram Post 3</div>
+      </div>
+      <div class="instagram-item">
+        <div class="img-placeholder">Instagram Post 4</div>
+      </div>
+      <div class="instagram-item">
+        <div class="img-placeholder">Instagram Post 5</div>
+      </div>
+      <div class="instagram-item">
+        <div class="img-placeholder">Instagram Post 6</div>
+      </div>
+    </div>
+
+    <div class="instagram-cta reveal">
+      <a href="https://instagram.com/saylorsinn" target="_blank" rel="noopener" class="btn-instagram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Follow Us
+      </a>
+    </div>
+  </section>
+
   <!-- VISIT -->
   <section class="visit" id="visit">
     <div class="reveal">
@@ -1395,7 +2079,29 @@
         <a href="https://www.google.com/maps/search/?api=1&query=798+State+Rte+115+Saylorsburg+PA+18353" target="_blank" rel="noopener" class="btn-directions">Get Directions</a>
       </div>
     </div>
+
+    <div class="reveal" style="max-width: 1000px; margin: 4rem auto 0; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 32px rgba(42, 33, 24, 0.12);">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.345!2d-75.3234!3d40.8756!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDUyJzMyLjIiTiA3NcKwMTknMjQuMiJX!5e0!3m2!1sen!2sus!4v1234567890"
+        width="100%"
+        height="400"
+        style="border:0; display: block;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Saylors Inn Location Map"></iframe>
+    </div>
   </section>
+
+  <!-- STICKY RESERVATION CTA -->
+  <a href="tel:5709923615" class="sticky-reservation" id="stickyReservation">Call to Reserve</a>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
 
   <!-- FOOTER -->
   <footer>
@@ -1411,38 +2117,180 @@
   </footer>
 
   <script>
-    // Scroll nav background
+    // ============ NAVIGATION ============
     const nav = document.getElementById('mainNav');
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
+    const drawerClose = document.getElementById('drawerClose');
+
+    // Scroll nav background
     window.addEventListener('scroll', () => {
       nav.classList.toggle('scrolled', window.scrollY > 60);
     });
 
-    // Mobile nav toggle
-    const toggle = document.getElementById('navToggle');
-    const links = document.getElementById('navLinks');
-    toggle.addEventListener('click', () => {
-      links.classList.toggle('open');
+    // Mobile drawer toggle
+    function openDrawer() {
+      mobileDrawer.classList.add('open');
+      mobileDrawerOverlay.classList.add('visible');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      mobileDrawer.classList.remove('open');
+      mobileDrawerOverlay.classList.remove('visible');
+      document.body.style.overflow = '';
+    }
+
+    navToggle.addEventListener('click', openDrawer);
+    drawerClose.addEventListener('click', closeDrawer);
+    mobileDrawerOverlay.addEventListener('click', closeDrawer);
+
+    // Close drawer on link click
+    document.querySelectorAll('.mobile-drawer-links a').forEach(a => {
+      a.addEventListener('click', closeDrawer);
     });
 
-    // Close mobile nav on link click
-    links.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => links.classList.remove('open'));
+    // Close drawer on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+        closeDrawer();
+      }
     });
 
-    // Scroll reveal
+    // ============ BACK TO TOP BUTTON ============
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // ============ STICKY RESERVATION CTA ============
+    const stickyReservation = document.getElementById('stickyReservation');
+    const hero = document.querySelector('.hero');
+
+    window.addEventListener('scroll', () => {
+      const heroBottom = hero.offsetTop + hero.offsetHeight;
+      if (window.scrollY > heroBottom && window.scrollY < document.body.scrollHeight - window.innerHeight - 300) {
+        stickyReservation.classList.add('visible');
+      } else {
+        stickyReservation.classList.remove('visible');
+      }
+    });
+
+    // ============ ENHANCED SCROLL REVEAL ============
     const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
         if (entry.isIntersecting) {
+          // Stagger animation
           setTimeout(() => {
             entry.target.classList.add('visible');
-          }, i * 100);
-          observer.unobserve(entry.target);
+          }, index * 80);
+          revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
 
-    reveals.forEach(el => observer.observe(el));
+    reveals.forEach(el => revealObserver.observe(el));
+
+    // ============ PARALLAX EFFECT ============
+    const heroBackground = document.querySelector('.hero-background-image');
+
+    if (heroBackground && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY;
+        const parallaxSpeed = 0.5;
+        if (scrolled < window.innerHeight) {
+          heroBackground.style.transform = `translateY(${scrolled * parallaxSpeed}px) scale(1.1)`;
+        }
+      });
+    }
+
+    // ============ SMOOTH SCROLL FOR ANCHOR LINKS ============
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          const navHeight = nav.offsetHeight;
+          const targetPosition = target.offsetTop - navHeight - 20;
+
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // ============ IMAGE LAZY LOADING PLACEHOLDER ============
+    // When you add actual images, use this to handle loading states
+    const imagePlaceholders = document.querySelectorAll('.img-placeholder');
+    imagePlaceholders.forEach(placeholder => {
+      placeholder.setAttribute('role', 'img');
+      placeholder.setAttribute('aria-label', placeholder.textContent || 'Image placeholder');
+    });
+
+    // ============ ENHANCED BUTTON RIPPLE EFFECT ============
+    document.querySelectorAll('.btn-menu, .btn-order, .btn-directions, .btn-instagram').forEach(button => {
+      button.addEventListener('click', function(e) {
+        const ripple = document.createElement('span');
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = e.clientX - rect.left - size / 2;
+        const y = e.clientY - rect.top - size / 2;
+
+        ripple.style.cssText = `
+          position: absolute;
+          width: ${size}px;
+          height: ${size}px;
+          left: ${x}px;
+          top: ${y}px;
+          background: rgba(255, 255, 255, 0.3);
+          border-radius: 50%;
+          transform: scale(0);
+          animation: ripple 0.6s ease-out;
+          pointer-events: none;
+        `;
+
+        this.style.position = 'relative';
+        this.style.overflow = 'hidden';
+        this.appendChild(ripple);
+
+        setTimeout(() => ripple.remove(), 600);
+      });
+    });
+
+    // Add ripple animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes ripple {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
   </script>
 
 </body>
