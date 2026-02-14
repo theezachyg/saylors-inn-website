@@ -236,7 +236,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 0;
+      z-index: 0 !important;
       overflow: hidden;
     }
 
@@ -254,9 +254,9 @@
       transform: scale(1.05);
     }
 
-    .hero > * {
+    .hero > *:not(.hero-background) {
       position: relative;
-      z-index: 1;
+      z-index: 10;
     }
 
     .hero-ornament-top,
