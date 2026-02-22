@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 250" fill="none" stroke="#2C5E4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    @keyframes flameA {
+      0%   { opacity: 0.7; transform: translateY(0) scaleY(1) rotate(0deg); }
+      30%  { opacity: 0.85; transform: translateY(-1px) scaleY(1.06) rotate(-1deg); }
+      60%  { opacity: 0.65; transform: translateY(0.5px) scaleY(0.95) rotate(0.5deg); }
+      100% { opacity: 0.7; transform: translateY(0) scaleY(1) rotate(0deg); }
+    }
+    @keyframes flameB {
+      0%   { opacity: 0.8; transform: translateY(0) scaleY(1); }
+      25%  { opacity: 0.9; transform: translateY(-1.5px) scaleY(1.08); }
+      50%  { opacity: 0.7; transform: translateY(0px) scaleY(0.94); }
+      75%  { opacity: 0.85; transform: translateY(-0.5px) scaleY(1.03); }
+      100% { opacity: 0.8; transform: translateY(0) scaleY(1); }
+    }
+    @keyframes flameC {
+      0%   { opacity: 0.55; transform: translateY(0) scaleY(1) rotate(0deg); }
+      35%  { opacity: 0.7; transform: translateY(-1px) scaleY(1.05) rotate(1.5deg); }
+      70%  { opacity: 0.5; transform: translateY(0.5px) scaleY(0.96) rotate(-0.5deg); }
+      100% { opacity: 0.55; transform: translateY(0) scaleY(1) rotate(0deg); }
+    }
+    .flame-left   { animation: flameA 2.8s ease-in-out infinite; transform-origin: 80px 210px; }
+    .flame-center { animation: flameB 3.2s ease-in-out infinite; transform-origin: 80px 210px; }
+    .flame-right  { animation: flameC 2.5s ease-in-out infinite; transform-origin: 80px 210px; }
+  </style>
+
+  <!-- Roof -->
+  <path d="M30 80 L80 28 L130 80" />
+  <line x1="26" y1="80" x2="134" y2="80" stroke-width="3" />
+  <circle cx="80" cy="26" r="3.5" stroke-width="2" />
+
+  <!-- Body -->
+  <line x1="30" y1="80" x2="38" y2="220" />
+  <line x1="130" y1="80" x2="122" y2="220" />
+  <line x1="80" y1="80" x2="80" y2="220" />
+  <line x1="30" y1="90" x2="130" y2="90" stroke-width="2" />
+  <line x1="38" y1="220" x2="122" y2="220" stroke-width="3" />
+
+  <!-- Inner mullions -->
+  <line x1="55" y1="90" x2="59" y2="220" stroke-width="1.5" opacity="0.5" />
+  <line x1="105" y1="90" x2="101" y2="220" stroke-width="1.5" opacity="0.5" />
+
+  <!-- Corner gussets -->
+  <path d="M30 90 Q36 90 40 98" stroke-width="1.8" fill="none" />
+  <path d="M130 90 Q124 90 120 98" stroke-width="1.8" fill="none" />
+  <path d="M38 220 Q42 220 44 212" stroke-width="1.8" fill="none" />
+  <path d="M122 220 Q118 220 116 212" stroke-width="1.8" fill="none" />
+
+  <!-- Base -->
+  <line x1="42" y1="228" x2="118" y2="228" stroke-width="2" />
+  <line x1="42" y1="220" x2="42" y2="228" stroke-width="2" />
+  <line x1="118" y1="220" x2="118" y2="228" stroke-width="2" />
+
+  <!-- Single flame source -->
+  <line x1="62" y1="204" x2="98" y2="204" stroke-width="1.8" />
+  <path d="M75 204 L73 199 L87 199 L85 204" stroke-width="1.5" />
+  <line x1="80" y1="182" x2="80" y2="199" stroke-width="4.5" />
+
+  <!-- Flames -->
+  <g class="flame-left">
+    <path d="M73 180 Q68 168 65 156 Q63 148 66 138 Q70 148 72 158 Q74 150 73 164 Q72 172 75 180 Z" fill="#8B4049" stroke="none" opacity="0.7" />
+    <path d="M62 174 Q59 164 62 154 Q64 162 63 168" fill="none" stroke="#8B4049" stroke-width="1" opacity="0.25" />
+  </g>
+  <g class="flame-center">
+    <path d="M76 180 Q74 166 76 150 Q77 138 80 124 Q82 114 83 108 Q85 120 86 132 Q88 142 87 154 Q90 146 89 160 Q88 170 86 180 Z" fill="#8B4049" stroke="none" opacity="0.85" />
+    <path d="M90 178 Q93 168 91 158 Q89 166 91 172" fill="none" stroke="#8B4049" stroke-width="1" opacity="0.2" />
+  </g>
+  <g class="flame-right">
+    <path d="M86 180 Q90 170 93 158 Q95 148 92 140 Q89 150 88 160 Q86 152 87 166 Q88 174 86 180 Z" fill="#8B4049" stroke="none" opacity="0.65" />
+    <path d="M97 176 Q99 166 97 156 Q95 164 97 170" fill="none" stroke="#8B4049" stroke-width="1" opacity="0.2" />
+  </g>
+
+  <!-- Glow -->
+  <ellipse cx="80" cy="165" rx="22" ry="20" fill="#8B4049" opacity="0.04" stroke="none" />
+</svg>

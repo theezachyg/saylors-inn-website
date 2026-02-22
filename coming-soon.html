@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saylors Inn — Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Libre+Franklin:wght@300;400;500;600&family=Noto+Serif+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-cream: #F4F1EB;
+      --color-parchment: #E8E2D6;
+      --color-warm-white: #FDFBF6;
+      --color-primary: #2C5E4A;
+      --color-primary-deep: #1A3D2F;
+      --color-accent: #C8B88A;
+      --color-blue: #6B8A9E;
+      --color-blue-muted: #8BA4B4;
+      --color-maroon: #8B4049;
+      --color-ink: #2A2A24;
+      --color-ink-light: #5C5A4E;
+      --color-stone: #8A8678;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Libre Franklin', sans-serif;
+      --font-accent: 'Noto Serif Display', serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--color-cream);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 2rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Noise texture */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Subtle background gradients */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(44, 94, 74, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 80%, rgba(107, 138, 158, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ============ MAIN CONTENT ============ */
+    .content {
+      max-width: 500px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Lantern */
+    .lantern {
+      width: 100px;
+      margin: 0 auto 2rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.2s forwards;
+    }
+
+    /* Title */
+    .title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 600;
+      color: var(--color-primary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 0.15em;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.4s forwards;
+    }
+
+    .est {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 0.4rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.5s forwards;
+    }
+
+    .formerly {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--color-blue);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.6s forwards;
+    }
+
+    /* Divider */
+    .divider {
+      width: 50px;
+      height: 1px;
+      background: var(--color-blue);
+      margin: 0 auto 2.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.7s forwards;
+    }
+
+    /* Coming Soon */
+    .coming-soon {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.8s forwards;
+    }
+
+    .new-mgmt {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-maroon);
+      border: 1px solid rgba(139, 64, 73, 0.3);
+      padding: 0.4rem 1.2rem;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.85s forwards;
+    }
+
+    .subtitle {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--color-ink-light);
+      line-height: 1.8;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.9s forwards;
+    }
+
+    /* Info block */
+    .info {
+      opacity: 0;
+      animation: fadeUp 1s ease 1s forwards;
+    }
+
+    .info-item {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: var(--color-stone);
+      line-height: 2;
+    }
+
+    .info-item a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .info-item a:hover {
+      color: var(--color-blue);
+    }
+
+    .info-divider {
+      width: 20px;
+      height: 1px;
+      background: var(--color-accent);
+      margin: 1.5rem auto;
+      opacity: 0.5;
+    }
+
+    .hours {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: var(--color-stone);
+      letter-spacing: 0.1em;
+      line-height: 2;
+    }
+
+    .social {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      color: var(--color-stone);
+      transition: color 0.3s ease;
+    }
+
+    .social-link:hover {
+      color: var(--color-primary);
+    }
+
+    .social-link svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Ornament */
+    .ornament {
+      font-size: 0.5rem;
+      color: var(--color-blue-muted);
+      letter-spacing: 1em;
+      opacity: 0.4;
+      margin-top: 3rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.1s forwards;
+    }
+
+    /* Footer */
+    .footer {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 0;
+      right: 0;
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.3s forwards;
+    }
+
+    .footer-credit {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      color: var(--color-stone);
+      opacity: 0.4;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-credit a {
+      color: var(--color-stone);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-credit a:hover {
+      color: var(--color-blue);
+    }
+
+    /* ============ ANIMATIONS ============ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============ FLAME ANIMATIONS ============ */
+    @keyframes flameA {
+      0%   { opacity: 0.7; transform: translateY(0) scaleY(1) rotate(0deg); }
+      30%  { opacity: 0.85; transform: translateY(-1px) scaleY(1.06) rotate(-1deg); }
+      60%  { opacity: 0.65; transform: translateY(0.5px) scaleY(0.95) rotate(0.5deg); }
+      100% { opacity: 0.7; transform: translateY(0) scaleY(1) rotate(0deg); }
+    }
+
+    @keyframes flameB {
+      0%   { opacity: 0.8; transform: translateY(0) scaleY(1); }
+      25%  { opacity: 0.9; transform: translateY(-1.5px) scaleY(1.08); }
+      50%  { opacity: 0.7; transform: translateY(0px) scaleY(0.94); }
+      75%  { opacity: 0.85; transform: translateY(-0.5px) scaleY(1.03); }
+      100% { opacity: 0.8; transform: translateY(0) scaleY(1); }
+    }
+
+    @keyframes flameC {
+      0%   { opacity: 0.55; transform: translateY(0) scaleY(1) rotate(0deg); }
+      35%  { opacity: 0.7; transform: translateY(-1px) scaleY(1.05) rotate(1.5deg); }
+      70%  { opacity: 0.5; transform: translateY(0.5px) scaleY(0.96) rotate(-0.5deg); }
+      100% { opacity: 0.55; transform: translateY(0) scaleY(1) rotate(0deg); }
+    }
+
+    .flame-left   { animation: flameA 2.8s ease-in-out infinite; transform-origin: 80px 210px; }
+    .flame-center { animation: flameB 3.2s ease-in-out infinite; transform-origin: 80px 210px; }
+    .flame-right  { animation: flameC 2.5s ease-in-out infinite; transform-origin: 80px 210px; }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 480px) {
+      body { padding: 2rem 1.5rem 4rem; }
+      .lantern { width: 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content">
+
+    <!-- Lantern Logo -->
+    <div class="lantern">
+      <svg viewBox="0 0 160 250" fill="none" stroke="#2C5E4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 80 L80 28 L130 80" />
+        <line x1="26" y1="80" x2="134" y2="80" stroke-width="3" />
+        <circle cx="80" cy="26" r="3.5" stroke-width="2" />
+        <line x1="30" y1="80" x2="38" y2="220" />
+        <line x1="130" y1="80" x2="122" y2="220" />
+        <line x1="80" y1="80" x2="80" y2="220" />
+        <line x1="30" y1="90" x2="130" y2="90" stroke-width="2" />
+        <line x1="38" y1="220" x2="122" y2="220" stroke-width="3" />
+        <line x1="55" y1="90" x2="59" y2="220" stroke-width="1.5" opacity="0.5" />
+        <line x1="105" y1="90" x2="101" y2="220" stroke-width="1.5" opacity="0.5" />
+        <path d="M30 90 Q36 90 40 98" stroke-width="1.8" fill="none" />
+        <path d="M130 90 Q124 90 120 98" stroke-width="1.8" fill="none" />
+        <path d="M38 220 Q42 220 44 212" stroke-width="1.8" fill="none" />
+        <path d="M122 220 Q118 220 116 212" stroke-width="1.8" fill="none" />
+        <line x1="42" y1="228" x2="118" y2="228" stroke-width="2" />
+        <line x1="42" y1="220" x2="42" y2="228" stroke-width="2" />
+        <line x1="118" y1="220" x2="118" y2="228" stroke-width="2" />
+        <line x1="62" y1="204" x2="98" y2="204" stroke-width="1.8" />
+        <path d="M75 204 L73 199 L87 199 L85 204" stroke-width="1.5" />
+        <line x1="80" y1="182" x2="80" y2="199" stroke-width="4.5" />
+        <g class="flame-left">
+          <path d="M73 180 Q68 168 65 156 Q63 148 66 138 Q70 148 72 158 Q74 150 73 164 Q72 172 75 180 Z" fill="#8B4049" stroke="none" opacity="0.7" />
+          <path d="M62 174 Q59 164 62 154 Q64 162 63 168" fill="none" stroke="#8B4049" stroke-width="1" opacity="0.25" />
+        </g>
+        <g class="flame-center">
+          <path d="M76 180 Q74 166 76 150 Q77 138 80 124 Q82 114 83 108 Q85 120 86 132 Q88 142 87 154 Q90 146 89 160 Q88 170 86 180 Z" fill="#8B4049" stroke="none" opacity="0.85" />
+          <path d="M90 178 Q93 168 91 158 Q89 166 91 172" fill="none" stroke="#8B4049" stroke-width="1" opacity="0.2" />
+        </g>
+        <g class="flame-right">
+          <path d="M86 180 Q90 170 93 158 Q95 148 92 140 Q89 150 88 160 Q86 152 87 166 Q88 174 86 180 Z" fill="#8B4049" stroke="none" opacity="0.65" />
+          <path d="M97 176 Q99 166 97 156 Q95 164 97 170" fill="none" stroke="#8B4049" stroke-width="1" opacity="0.2" />
+        </g>
+        <ellipse cx="80" cy="165" rx="22" ry="20" fill="#8B4049" opacity="0.04" stroke="none" />
+      </svg>
+    </div>
+
+    <!-- Text -->
+    <h1 class="title">Saylors Inn</h1>
+    <p class="est">Saylorsburg, Pennsylvania</p>
+    <p class="formerly">formerly Ye Olde Saylors Inne</p>
+
+    <div class="divider"></div>
+
+    <p class="coming-soon">Website Coming Soon</p>
+    <p class="new-mgmt">Under New Management</p>
+    <p class="subtitle">A historic dining destination in the heart of the Poconos.<br>We're preparing something special — stay tuned.</p>
+
+    <!-- Contact Info -->
+    <div class="info">
+      <p class="info-item">
+        798 State Route 115, Saylorsburg, PA 18353<br>
+        <a href="tel:5709923615">570-992-3615</a>
+      </p>
+      <div class="info-divider"></div>
+      <p class="hours">
+        Tuesday – Sunday · 4:00 – 9:00 PM<br>
+        Closed Monday
+      </p>
+      <div class="info-divider"></div>
+      <div class="social">
+        <a href="#" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <p class="ornament">✦ ✦ ✦</p>
+  </div>
+
+  <!-- Footer Credit -->
+  <div class="footer">
+    <p class="footer-credit">Website by <a href="https://instinctive.xyz/built-by?utm_source=SAYLORS_INN&utm_medium=footer&utm_campaign=website_credit" target="_blank" rel="noopener">Instinctive Marketing, Technology &amp; Design</a></p>
+  </div>
+
+</body>
+</html>
