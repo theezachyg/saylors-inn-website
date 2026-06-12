@@ -192,12 +192,88 @@
       opacity: 0.5;
     }
 
-    .hours {
+    .hours-list {
       font-family: var(--font-body);
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       color: var(--color-stone);
+      letter-spacing: 0.12em;
+      max-width: 260px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .hours-day {
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--color-ink-light);
+    }
+
+    .hours-time {
+      font-variant-numeric: tabular-nums;
+      color: var(--color-stone);
+    }
+
+    .hours-row--closed .hours-day,
+    .hours-row--closed .hours-time {
+      opacity: 0.45;
+    }
+
+    .hours-row--closed .hours-time {
+      font-style: italic;
+      letter-spacing: 0.08em;
+    }
+
+    .special-hours {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      max-width: 260px;
+      margin: 0 auto 1.25rem;
+      padding: 0.9rem 1rem;
+      background: rgba(200, 184, 138, 0.12);
+      border: 1px solid rgba(200, 184, 138, 0.45);
+      border-radius: 2px;
+      text-align: center;
+    }
+
+    .special-hours.is-active {
+      display: flex;
+      animation: fadeUp 0.8s ease 0.6s both;
+    }
+
+    .special-hours-label {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--color-primary-deep);
+    }
+
+    .special-hours-date {
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-stone);
+    }
+
+    .special-hours-time {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
       letter-spacing: 0.1em;
-      line-height: 2;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      color: var(--color-ink-light);
     }
 
     .social {
@@ -363,13 +439,23 @@
     <div class="info">
       <p class="info-item">
         798 State Route 115, Saylorsburg, PA 18353<br>
-        <a href="tel:5709923615">570-992-3615</a>
+        <a href="tel:+15708566591">570-856-6591</a>
       </p>
       <div class="info-divider"></div>
-      <p class="hours">
-        Tuesday – Sunday · 4:00 – 9:00 PM<br>
-        Closed Monday
-      </p>
+      <div class="special-hours" data-special-date="2026-05-10">
+        <span class="special-hours-label">Mother's Day</span>
+        <span class="special-hours-date">Sunday, May 10</span>
+        <span class="special-hours-time">11:00 AM – 4:00 PM</span>
+      </div>
+      <div class="hours-list">
+        <div class="hours-row hours-row--closed"><span class="hours-day">Monday</span><span class="hours-time">Closed</span></div>
+        <div class="hours-row hours-row--closed"><span class="hours-day">Tuesday</span><span class="hours-time">Closed</span></div>
+        <div class="hours-row hours-row--closed"><span class="hours-day">Wednesday</span><span class="hours-time">Closed</span></div>
+        <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">4:00 – 9:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">4:00 – 9:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">4:00 – 9:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">3:00 – 8:00 PM</span></div>
+      </div>
       <div class="info-divider"></div>
       <div class="social">
         <a href="#" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
@@ -389,5 +475,18 @@
     <p class="footer-credit">Website by <a href="https://instinctive.xyz/built-by?utm_source=SAYLORS_INN&utm_medium=footer&utm_campaign=website_credit" target="_blank" rel="noopener">Instinctive Marketing, Technology &amp; Design</a></p>
   </div>
 
+  <script>
+    (function () {
+      const now = new Date();
+      const todayStr = now.getFullYear() + '-' +
+        String(now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(now.getDate()).padStart(2, '0');
+      document.querySelectorAll('.special-hours[data-special-date]').forEach(el => {
+        if (el.dataset.specialDate >= todayStr) {
+          el.classList.add('is-active');
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
