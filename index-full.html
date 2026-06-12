@@ -1096,6 +1096,17 @@
       color: var(--color-blue);
     }
 
+    .hours-row--double {
+      align-items: flex-start;
+    }
+
+    .hours-time--stacked {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.25rem;
+    }
+
     .hours-closed .hours-day,
     .hours-closed .hours-time {
       color: var(--color-stone);
@@ -2115,13 +2126,19 @@
             <span class="hours-day">Friday</span>
             <span class="hours-time">4:00 – 9:00 PM</span>
           </div>
-          <div class="hours-row">
+          <div class="hours-row hours-row--double">
             <span class="hours-day">Saturday</span>
-            <span class="hours-time">4:00 – 9:00 PM</span>
+            <span class="hours-time hours-time--stacked">
+              <span>10:30 AM – 2:30 PM</span>
+              <span>4:00 – 9:00 PM</span>
+            </span>
           </div>
-          <div class="hours-row">
+          <div class="hours-row hours-row--double">
             <span class="hours-day">Sunday</span>
-            <span class="hours-time">3:00 – 8:00 PM</span>
+            <span class="hours-time hours-time--stacked">
+              <span>10:30 AM – 2:30 PM</span>
+              <span>4:00 – 9:00 PM</span>
+            </span>
           </div>
         </div>
       </div>
@@ -2170,7 +2187,7 @@
     <p class="footer-formerly">formerly Ye Olde Saylors Inne</p>
     <div class="footer-info">
       798 State Route 115, Saylorsburg, PA 18353<br>
-      <a href="tel:+15708566591">570-856-6591</a> &nbsp;·&nbsp; Thurs–Sat 4–9 PM · Sun 3–8 PM
+      <a href="tel:+15708566591">570-856-6591</a> &nbsp;·&nbsp; Thurs–Fri 4–9 PM · Sat–Sun 10:30 AM–2:30 PM &amp; 4–9 PM
     </div>
     <div class="footer-ornament">✦ ✦ ✦</div>
     <p class="footer-copy">&copy; 2026 Saylors Inn. All rights reserved.</p>

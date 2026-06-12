@@ -222,6 +222,17 @@
       color: var(--color-stone);
     }
 
+    .hours-row--double {
+      align-items: flex-start;
+    }
+
+    .hours-time--stacked {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.2rem;
+    }
+
     .hours-row--closed .hours-day,
     .hours-row--closed .hours-time {
       opacity: 0.45;
@@ -453,8 +464,8 @@
         <div class="hours-row hours-row--closed"><span class="hours-day">Wednesday</span><span class="hours-time">Closed</span></div>
         <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">4:00 – 9:00 PM</span></div>
         <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">4:00 – 9:00 PM</span></div>
-        <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">4:00 – 9:00 PM</span></div>
-        <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">3:00 – 8:00 PM</span></div>
+        <div class="hours-row hours-row--double"><span class="hours-day">Saturday</span><span class="hours-time hours-time--stacked"><span>10:30 AM – 2:30 PM</span><span>4:00 – 9:00 PM</span></span></div>
+        <div class="hours-row hours-row--double"><span class="hours-day">Sunday</span><span class="hours-time hours-time--stacked"><span>10:30 AM – 2:30 PM</span><span>4:00 – 9:00 PM</span></span></div>
       </div>
       <div class="info-divider"></div>
       <div class="social">
